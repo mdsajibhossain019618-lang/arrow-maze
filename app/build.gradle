@@ -4,7 +4,7 @@ def lp=new Properties();def lpf=rootProject.file('local.properties');if(lpf.exis
 def ksProps=new Properties();def ksPath=lp.getProperty('keystoreProperties')?:System.getenv('KEYSTORE_PROPERTIES')
 if(ksPath&&file(ksPath).exists())file(ksPath).withInputStream{ksProps.load(it)}
 android{aaptOptions{noCompress 'wav'};buildFeatures{buildConfig true};namespace 'com.sajib.arrow_maze';compileSdk 34
- defaultConfig{applicationId 'com.sajib.arrow_maze';minSdk 24;targetSdk 34;versionCode 2;versionName '1.0.1'
+ defaultConfig{applicationId 'com.sajib.arrow_maze';minSdk 24;targetSdk 34;versionCode 3;versionName '1.0.2'
   buildConfigField 'String','FIREBASE_API_KEY','"'+(lp.getProperty('firebaseApiKey')?:System.getenv('FIREBASE_API_KEY')?:'')+'"'}
  signingConfigs{release{if(ksProps.getProperty('storeFile')){storeFile file(ksProps.getProperty('storeFile'));storePassword ksProps.getProperty('storePassword');keyAlias ksProps.getProperty('keyAlias');keyPassword ksProps.getProperty('keyPassword')}}}
  buildTypes{release{minifyEnabled false;signingConfig signingConfigs.release}}
