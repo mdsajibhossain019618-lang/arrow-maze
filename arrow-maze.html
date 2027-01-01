@@ -1441,8 +1441,8 @@ function zoomAt(clientX,clientY,newK){
  wrap.addEventListener("pointerup",function(e){endPointer(e,false);});
  wrap.addEventListener("pointercancel",function(e){endPointer(e,true);});
  /* Tap handling: swallow clicks that were really a pan/pinch/double-tap.
-    While zoomed, a tap waits briefly so a second tap can reset instead;
-    at normal zoom arrow taps stay instant. */
+    v1.0.2 instant tap: taps fire immediately at any zoom; a double-tap
+    while zoomed still resets the zoom (its second click is swallowed). */
  wrap.addEventListener("click",function(e){
   if(e.target.id==="zoomBadge")return;
   if(Date.now()<suppressClickUntil){e.stopPropagation();e.preventDefault();return;}
@@ -1455,7 +1455,7 @@ function zoomAt(clientX,clientY,newK){
   var id=+g.getAttribute("data-id");
   if(ZOOM.k>1.001){
    if(pendingTapTimer)clearTimeout(pendingTapTimer);
-   pendingTapTimer=setTimeout(function(){pendingTapTimer=null;tapArrow(id,g);},250);
+   tapArrow(id,g); /* v1.0.2 instant tap: no 250ms wait while zoomed */
   }else tapArrow(id,g);
  },true);
  wrap.addEventListener("wheel",function(e){
